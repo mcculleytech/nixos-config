@@ -82,6 +82,8 @@ _One Config to rule them all, One Config to find them; One Config to bring them 
 	- [x] Let's Encrypt auto cert renewal ✅ 2024-03-20
 - [x] Radicale CardDav and CalDav Server ✅ 2024-03-23
 - [x] Gitea server fix ✅ 2024-10-04
+	- [x] Drop `services.gitea.settings.server.DOMAIN` (removed in the nixpkgs module, broke flake update PR #184); `ROOT_URL`/`SSH_DOMAIN` already cover it. Ships with Gitea 1.27.3 → 28.4.0 ✅ 2026-12-01
+	- [ ] Scheduled Gitea backup on vader (`pg_dump` + `/var/lib/gitea`, following the immich pattern) — only a one-off pre-28 backup exists (`/persist/backups/gitea-pre-28-20261201`, copied to saruman); auto-deploy rollback does not roll back DB migrations
 - [ ] Mirror nixos-config to Gitea — GitHub remains primary, Gitea pulls as a read-only mirror
 - [x] BorgWarehouse (TrueNAS app, `truenas:30406`) behind Traefik + blocky DNS as `borg.<homelab_domain>` ✅ 2026-08-05
 - [x] Jellyfin in Nix, decom ubuntu docker server ✅ 2024-08-01
