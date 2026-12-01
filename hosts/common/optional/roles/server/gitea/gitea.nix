@@ -44,7 +44,6 @@ in
       appName = "McCulley Tech Gitea";
       settings = {
         server = {
-          DOMAIN = giteaHost;
           ROOT_URL = "https://${giteaHost}/";
           HTTP_PORT = 3008;
           PROTOCOL = "http";
