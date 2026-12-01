@@ -24,7 +24,7 @@
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKTFEGZs5zK8hle4cjKKhnaZ0ISaHDsoIS+rymzMt8nH alex@debian"
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBIazLCZZQ4dApXSsxtt5SXknRj6UoDGcQAuqBsB/Mfw alex@hermes"
       ];
-      extraGroups = [ "wheel" "audio" "video" "plugdev" "dialout" "docker" "networkmanager" "adm" ];
+      extraGroups = [ "wheel" "audio" "video" "plugdev" "dialout" "docker" "networkmanager" "adm" "rex" ];
     };
 
     # Need this currently for nixos-anywhere and remote builds. Would like to not do this.

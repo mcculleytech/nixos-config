@@ -12,6 +12,7 @@
     ./system-packages.nix
     ./systemd-initrd.nix
     ./tailscale.nix
+    ./rex.nix
     ./networkmanager.nix
     ./users/alex
   ];
