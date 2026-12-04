@@ -9,6 +9,13 @@
     services.xserver.xkb.layout = "us";
     services.displayManager.sddm.enable = true;
     services.desktopManager.plasma6.enable = true;
+    # nixpkgs' plasma-workspace stopped advertising the X11 session name even
+    # though share/xsessions/plasmax11.desktop is still shipped, so the
+    # defaultSession assertion rejects "plasmax11" outright. Re-advertise it —
+    # saruman's headless gaming seat depends on the X11 session specifically
+    # (SDDM's X11 greeter reads xsessions/, and Wayland has no plasmax11 entry).
+    services.displayManager.sessionData.sessionNames =
+      lib.mkForce [ "plasma" "plasmax11" ];
     services.displayManager.defaultSession = "plasmax11";
 
     # xrdp removed 2026-08-20. It ran a second Plasma session (on :10, backed by
