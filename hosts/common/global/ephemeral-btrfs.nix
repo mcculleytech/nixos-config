@@ -23,7 +23,9 @@ let
       btrfs subvolume snapshot "$MNTPOINT/root-blank" "$MNTPOINT/root"
     )
   '';
-  phase1Systemd = config.boot.initrd.systemd.enable;
+  # On pins that dropped scripted initrd the option no longer exists and systemd
+  # initrd is always used, so default to true there.
+  phase1Systemd = config.boot.initrd.systemd.enable or true;
 in
 {
   boot.initrd = {
