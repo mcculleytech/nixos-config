@@ -4,6 +4,7 @@
     ./xonotic.nix
     ./octoprint.nix
     ./jellyfin.nix
+    ./subgen.nix
     ./laptop-disable-suspend-on-close.nix
     ./ollama.nix
     ./immich.nix

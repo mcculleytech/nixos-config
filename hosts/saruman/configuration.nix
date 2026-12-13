@@ -14,6 +14,7 @@
   nvidia.enable = true;
   opengl.enable = true;
   jellyfin.enable = true;
+  subgen.enable = true;   # Whisper subtitles for Jellyfin (localhost:9000)
   octoprint.enable = true;
   ollama.enable = true;
   steam.enable = true;
