@@ -89,6 +89,7 @@ _One Config to rule them all, One Config to find them; One Config to bring them 
 - [ ] Mirror nixos-config to Gitea — GitHub remains primary, Gitea pulls as a read-only mirror
 - [x] BorgWarehouse (TrueNAS app, `truenas:30406`) behind Traefik + blocky DNS as `borg.<homelab_domain>` ✅ 2026-08-05
 - [x] Jellyfin in Nix, decom ubuntu docker server ✅ 2024-08-01
+- [ ] Subgen on saruman (`roles/server/subgen.nix`): self-hosted Whisper (whisper.cpp, large-v3-turbo) on the 1080 Ti writes `.eng.srt` next to Jellyfin media. Localhost-only on :9000; Jellyfin Webhooks plugin (Item Added + Playback Start) → `http://localhost:9000/jellyfin`. Needs `subgen_jellyfin_token` in `hosts/saruman/secrets.yaml` before deploy. Follow-up: set `DEBUG=False` once the backlog is done.
 	- [x] NVENC/NVDEC hardware transcoding on the 1080 Ti (declarative `encoding.xml`, `forceEncodingConfig`) ✅ 2026-11-03
 	- [ ] Re-source The Twilight Zone (1959) — 216/256 episodes (all of S02/S03/S05, most of S04, some S01) have **burned-in** captions that can't be turned off; get clean copies with soft subtitle tracks
 	- [ ] ~20 movies have no subtitle track at all — add the OpenSubtitles plugin (needs an opensubtitles.com account) so "Download missing subtitles" actually has a provider
