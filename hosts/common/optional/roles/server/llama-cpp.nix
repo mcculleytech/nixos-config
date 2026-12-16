@@ -12,18 +12,22 @@ let
       cudaCapabilities = [ "6.1" ];
       cudaEnableForwardCompat = false;
     };
+    # Make CUDA 12 the default in this instance. Passing it via .override is
+    # not enough: the package is first evaluated with the default set, and on
+    # 26.11 that is 13.5, whose backendStdenv asserts on capability 6.1.
+    overlays = [
+      (final: _: {
+        # llama.cpp's package.nix wants `cccl`; older nixpkgs only has `cuda_cccl`.
+        cudaPackages = final.cudaPackages_12.overrideScope (_: prev: {
+          cccl = prev.cccl or prev.cuda_cccl;
+        });
+      })
+    ];
   };
-  # llama.cpp's package.nix wants `cccl`; older nixpkgs only has `cuda_cccl`.
-  cudaPackages = cudaPkgs.cudaPackages_12.overrideScope (_: prev: {
-    cccl = prev.cccl or prev.cuda_cccl;
-  });
   llamaPackages = cudaPkgs.callPackage "${inputs.llama-cpp-src}/.devops/nix/scope.nix" {
     llamaVersion = "13332";
   };
-  llama-cpp = llamaPackages.llama-cpp.override {
-    useCuda = true;
-    inherit cudaPackages;
-  };
+  llama-cpp = llamaPackages.llama-cpp.override { useCuda = true; };
 
   modelDir = "/home/llama-cpp/models";
 in
