@@ -17,6 +17,7 @@
   subgen.enable = true;   # Whisper subtitles for Jellyfin (localhost:9000)
   octoprint.enable = true;
   ollama.enable = true;
+  llama-cpp.enable = true;  # llama-server, Qwen4-35B-A3B on 127.0.0.1:8089 (Open WebUI)
   steam.enable = true;
   gamescope.enable = true;  # GPU-side compositor; host is headless on xorgxrdp
   immich.enable = true;
