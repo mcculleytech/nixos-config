@@ -9,6 +9,12 @@
     hardware.url = "github:nixos/nixos-hardware/master";
     sops-nix.url = "github:Mic92/sops-nix";
     impermanence.url = "github:nix-community/impermanence";
+    # llama.cpp source for llama-cpp.nix (nixpkgs lags too far for Qwen4).
+    # A tag ref, so `nix flake update` leaves it pinned — bump the tag by hand.
+    llama-cpp-src = {
+      url = "github:ggml-org/llama.cpp/b13332";
+      flake = false;
+    };
     # cosmic-nightly = {
     #   url = "github:busyboredom/cosmic-nightly-flake";
     #   inputs.nixpkgs.follows = "nixpkgs-unstable";

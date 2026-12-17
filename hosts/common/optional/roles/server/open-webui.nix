@@ -56,7 +56,7 @@
       group = "open-webui";
       mode = "0400";
       content = ''
-        OPENAI_API_KEYS=${config.sops.placeholder.openrouter_api_key}
+        OPENAI_API_KEYS=${config.sops.placeholder.openrouter_api_key};local
       '';
     };
 
@@ -66,9 +66,10 @@
     # a fresh /var/lib/open-webui come up correct; to re-seed an existing
     # install, delete that key's row from `config` and restart the unit.
     systemd.services.open-webui.environment = {
-      # Chat inference: OpenRouter, plus the local ollama.
+      # Chat inference: OpenRouter, local llama-server (llama-cpp.nix), plus
+      # the local ollama. Keys pair up by position with OPENAI_API_KEYS above.
       ENABLE_OPENAI_API = "true";
-      OPENAI_API_BASE_URLS = "https://openrouter.ai/api/v1";
+      OPENAI_API_BASE_URLS = "https://openrouter.ai/api/v1;http://127.0.0.1:8089/v1";
       ENABLE_OLLAMA_API = "true";
       OLLAMA_BASE_URLS = "http://127.0.0.1:11434";
 

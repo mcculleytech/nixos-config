@@ -7,6 +7,7 @@
     ./subgen.nix
     ./laptop-disable-suspend-on-close.nix
     ./ollama.nix
+    ./llama-cpp.nix
     ./immich.nix
     ./qemu-config.nix
     ./blocky.nix

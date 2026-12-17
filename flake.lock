@@ -621,6 +621,23 @@
         "type": "github"
       }
     },
+    "llama-cpp-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797323289,
+        "narHash": "sha256-Xi2zW4chvPNzACimYjOV0Oxw+abgs4SKYryMEvsM138=",
+        "owner": "ggml-org",
+        "repo": "llama.cpp",
+        "rev": "a16e31ea3005ffdda8e169364a254774eca36a71",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ggml-org",
+        "ref": "b13332",
+        "repo": "llama.cpp",
+        "type": "github"
+      }
+    },
     "nix": {
       "inputs": {
         "bdwgc": "bdwgc",
@@ -842,6 +859,7 @@
         "home-manager": "home-manager",
         "hyprland": "hyprland",
         "impermanence": "impermanence",
+        "llama-cpp-src": "llama-cpp-src",
         "nixpkgs": "nixpkgs_6",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "rex": "rex",
