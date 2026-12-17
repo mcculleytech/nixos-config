@@ -55,17 +55,35 @@ in
       # would race tailscaled at boot.
       host = "0.0.0.0";
       port = 8089; # 8080 is open-webui
-      model = "${modelDir}/qwen4/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf";
+      # UD-Q4_K_XL (36 GB): ~5-bit experts. Shard 2 (the 11.5 GB n-gram
+      # per_layer_token_embd table) is byte-identical across Unsloth quants
+      # <= Q4, so it is hardlinked rather than re-downloaded. 2026-12-16 eval:
+      # 27/27 tool calls, needle tool-call passes at ~50K and ~184K tokens.
+      model = "${modelDir}/qwen4/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf";
       extraFlags = [
         "-ngl" "99"
-        # 10 of 40 expert layers on CPU: fits 16k ctx in 11 GB
-        # (6 OOM'd allocating the context by ~250 MB). ~21 tok/s gen.
-        "--n-cpu-moe" "10"
+        # All routed experts in system RAM (A3B: ~1B active expert params per
+        # token, so CPU decode is fine). GPU holds attention/SSM/shared expert
+        # + KV: ~8.2 GB at 256K, leaving ~2 GB for subgen/Jellyfin. Keeping 4
+        # layers' experts on GPU (--n-cpu-moe 37) gains only ~1.5 tok/s and
+        # leaves ~300 MB free. --fit is avoided on purpose: it sizes to
+        # whatever VRAM happens to be free at start.
+        "--cpu-moe"
         "-fa" "on"
-        "-c" "16384"
+        # Hybrid model (only 10/41 layers full attention, compressed KV), so
+        # 256K costs ~1 tok/s vs 128K. ~14 tok/s gen shallow, ~9 at 184K.
+        "-c" "262144"
+        "-ctk" "q8_0"
+        "-ctv" "q8_0"
+        # Big physical batch: prompt processing 30-98 -> 580-850 tok/s.
+        "-ub" "2048"
+        "-b" "2048"
+        "-np" "1"
         "-t" "8"
         "--jinja"
-        "--alias" "qwen4-35b-a3b-iq2xxs"
+        "--alias" "qwen4-35b-a3b"
+        # MTP speculative decoding (--spec-type draft-mtp) tested: 80%
+        # acceptance but 15 -> 9 tok/s here (CPU-resident experts), so off.
         # Unload weights after 10 min idle so Jellyfin/Immich/Ollama get the
         # GPU back; the next request reloads them.
         "--sleep-idle-seconds" "600"
