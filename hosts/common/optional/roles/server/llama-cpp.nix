@@ -49,8 +49,11 @@ in
     services.llama-cpp = {
       enable = true;
       package = llama-cpp;
-      # Localhost only: Open WebUI on this host is the sole client.
-      host = "127.0.0.1";
+      # Listen on all interfaces, but the firewall below only opens the port on
+      # tailscale0, so the tailnet (http://saruman:8089/v1) and local Open WebUI
+      # can reach it and the LAN can't. Binding to the tailscale IP directly
+      # would race tailscaled at boot.
+      host = "0.0.0.0";
       port = 8089; # 8080 is open-webui
       model = "${modelDir}/qwen4/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf";
       extraFlags = [
@@ -68,6 +71,8 @@ in
         "--sleep-idle-seconds" "600"
       ];
     };
+
+    networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 8089 ];
 
     systemd.services.llama-cpp.serviceConfig = {
       DynamicUser = lib.mkForce false;
