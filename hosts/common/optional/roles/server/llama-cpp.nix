@@ -91,6 +91,9 @@ in
         # 60K), so long-document work is better on nemotron.
         "gemma-4-12b-qat" = {
           model = "${modelDir}/small/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf";
+          # No thinking for chat: "Ping" 2.7 s -> 0.9 s (it spent ~200
+          # tokens reasoning before every reply). Nemotron keeps thinking.
+          reasoning = "off";
         };
       };
       extraFlags = [ "--models-max" "1" ];
