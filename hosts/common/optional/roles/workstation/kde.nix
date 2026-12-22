@@ -1,4 +1,16 @@
-{ pkgs, config, lib, ... }: {
+{ pkgs, config, lib, ... }:
+let
+  # nixpkgs' plasma-workspace stopped advertising the X11 session name even
+  # though share/xsessions/plasmax11.desktop is still shipped, so the
+  # defaultSession assertion rejects "plasmax11" outright. Re-advertise the
+  # name only — the .desktop itself is already in the session-data farm, and
+  # symlinking it again would list the session twice in SDDM.
+  # saruman's headless gaming seat depends on the X11 session specifically.
+  plasmaX11SessionName = pkgs.runCommand "plasma-x11-session-name" {
+    providedSessions = [ "plasmax11" ];
+  } "mkdir -p $out";
+in
+{
 
   options = {
     kde.enable = lib.mkEnableOption "enables KDE Plasma desktop";
@@ -9,6 +21,7 @@
     services.xserver.xkb.layout = "us";
     services.displayManager.sddm.enable = true;
     services.desktopManager.plasma6.enable = true;
+    services.displayManager.sessionPackages = [ plasmaX11SessionName ];
     services.displayManager.defaultSession = "plasmax11";
 
     # xrdp removed 2026-08-20. It ran a second Plasma session (on :10, backed by

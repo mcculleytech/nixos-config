@@ -23,7 +23,10 @@ let
       btrfs subvolume snapshot "$MNTPOINT/root-blank" "$MNTPOINT/root"
     )
   '';
-  phase1Systemd = config.boot.initrd.systemd.enable;
+  # systemd initrd is enabled above and, once nixpkgs drops scripted initrd, is
+  # the only mode there is — so this is unconditional rather than read back from
+  # an option that upstream is removing.
+  phase1Systemd = true;
 in
 {
   boot.initrd = {
