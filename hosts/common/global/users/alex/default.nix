@@ -21,6 +21,7 @@
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAEGkHcMirY9luPZudrCkXEL9EDnnrRGKPv8uEqChtdl alex@terminus"
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPXQH5gI49qNuwiTigLDbZJ8l0NNl4OksmIXV/TRyGi6 alex@saruman"
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD/cB01DFcbp6ZwCPdYw8Ayc0Vd1TOCiuVlWdpMsLBW alex@phone"
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILX+lI9YkhJiOxM9BiNqQJN2ynOBuOwiVQxO2CZWSJuR alex@alexs-MacBook-Pro.local"
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKTFEGZs5zK8hle4cjKKhnaZ0ISaHDsoIS+rymzMt8nH alex@debian"
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBIazLCZZQ4dApXSsxtt5SXknRj6UoDGcQAuqBsB/Mfw alex@hermes"
       ];
