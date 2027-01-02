@@ -29,14 +29,23 @@
           grpc.endpoint = "127.0.0.1:4319";
         };
 
-        ingester = {
-          max_block_duration = "5m";
-          lifecycler.ring.replication_factor = 1;
+        # Tempo 3 (NixOS 26.11) dropped the ingester and compactor: in
+        # single-binary mode the live-store takes writes, and retention moved
+        # to the backend scheduler.
+        backend_scheduler = {
+          provider.compaction.compaction = {
+            block_retention = "168h"; # 7 days
+          };
+          local_work_path = "/var/lib/tempo/scheduler";
         };
 
-        compactor.compaction = {
-          block_retention = "168h"; # 7 days
+        # Tempo 3 defaults these under /var/tempo, which the sandboxed unit
+        # can't write ("mkdir /var/tempo: permission denied").
+        live_store = {
+          wal.path = "/var/lib/tempo/live-store/traces";
+          shutdown_marker_dir = "/var/lib/tempo/live-store/shutdown-marker";
         };
+        block_builder.wal.path = "/var/lib/tempo/block-builder/traces";
 
         storage.trace = {
           backend = "local";
